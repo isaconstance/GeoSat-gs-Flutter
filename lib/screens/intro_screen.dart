@@ -11,13 +11,11 @@ class _IntroScreenState extends State<IntroScreen> {
   int currentPage = 0;
 
   final List<Map<String, String>> introData = [
-
     {
       'image': 'images/intro_1.png',
       'title': 'Receba alertas clímaticos da sua região',
       'description':
           'Informações em tempo real para proteger você e sua família',
-
     },
 
     {
@@ -32,7 +30,6 @@ class _IntroScreenState extends State<IntroScreen> {
       'description':
           'Seja notificado imediatamente sobre situações de emergência',
     },
-
   ];
 
   void nextPage() {
@@ -61,26 +58,24 @@ class _IntroScreenState extends State<IntroScreen> {
           padding: const EdgeInsets.symmetric(horizontal: 28),
           child: Column(
             children: [
-
               const SizedBox(height: 20),
 
-              const Align(
+              Align(
                 alignment: Alignment.topRight,
-                child: Text(
-                  'Pular',
-                  style: TextStyle(
-                    fontSize: 16,
-                    color: Colors.black54,
+                child: GestureDetector(
+                  child: Text(
+                    'Pular',
+                    style: TextStyle(fontSize: 16, color: Colors.black54),
                   ),
+                  onTap: () {
+                    Navigator.pushReplacementNamed(context, "/home");
+                  },
                 ),
               ),
 
               const Spacer(),
 
-              Image.asset(
-                introData[currentPage]['image']!,
-                height: 170,
-              ),
+              Image.asset(introData[currentPage]['image']!, height: 180),
 
               const SizedBox(height: 40),
 
@@ -88,7 +83,7 @@ class _IntroScreenState extends State<IntroScreen> {
                 introData[currentPage]['title']!,
                 textAlign: TextAlign.center,
                 style: const TextStyle(
-                  fontSize: 32,
+                  fontSize: 30,
                   fontWeight: FontWeight.bold,
                   color: Color(0xFF0B163F),
                 ),
@@ -99,10 +94,7 @@ class _IntroScreenState extends State<IntroScreen> {
               Text(
                 introData[currentPage]['description']!,
                 textAlign: TextAlign.center,
-                style: const TextStyle(
-                  fontSize: 18,
-                  color: Colors.grey,
-                ),
+                style: const TextStyle(fontSize: 18, color: Colors.grey),
               ),
 
               const Spacer(),
@@ -112,16 +104,14 @@ class _IntroScreenState extends State<IntroScreen> {
                 children: List.generate(
                   introData.length,
                   (index) => Container(
-                    margin:
-                        const EdgeInsets.symmetric(horizontal: 4),
+                    margin: const EdgeInsets.symmetric(horizontal: 4),
                     width: currentPage == index ? 20 : 8,
                     height: 8,
                     decoration: BoxDecoration(
                       color: currentPage == index
                           ? Colors.blue
                           : Colors.grey.shade300,
-                      borderRadius:
-                          BorderRadius.circular(20),
+                      borderRadius: BorderRadius.circular(20),
                     ),
                   ),
                 ),
@@ -131,14 +121,13 @@ class _IntroScreenState extends State<IntroScreen> {
 
               Row(
                 children: [
-
                   Expanded(
                     child: OutlinedButton(
-                      onPressed:
-                          currentPage == 0
-                              ? null
-                              : previousPage,
-                      child: const Text('Voltar'),
+                      onPressed: currentPage == 0 ? null : previousPage,
+                      child: const Text(
+                        'Voltar',
+                        style: TextStyle(color: Color(0xFF2563EB)),
+                      ),
                     ),
                   ),
 
@@ -147,19 +136,22 @@ class _IntroScreenState extends State<IntroScreen> {
                   Expanded(
                     child: ElevatedButton(
                       style: ElevatedButton.styleFrom(
-                        backgroundColor:
-                            const Color(0xFF2563EB),
-                        padding:
-                            const EdgeInsets.symmetric(
-                              vertical: 16,
-                            ),
+                        backgroundColor: const Color(0xFF2563EB),
+                        padding: const EdgeInsets.symmetric(vertical: 16),
                       ),
-                      onPressed: nextPage,
+                      onPressed: () {
+                        if (currentPage == introData.length - 1) {
+                          Navigator.pushNamed(context, '/home');
+                        } else {
+                          nextPage();
+                        }
+                      },
+
                       child: Text(
-                        currentPage ==
-                                introData.length - 1
+                        currentPage == introData.length - 1
                             ? 'Começar'
                             : 'Próximo',
+                        style: TextStyle(color: Colors.white),
                       ),
                     ),
                   ),

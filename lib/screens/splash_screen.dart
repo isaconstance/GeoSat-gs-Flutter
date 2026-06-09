@@ -1,15 +1,42 @@
+import 'dart:async';
 import 'package:flutter/material.dart';
 
-class SplashScreen extends StatelessWidget {
+class SplashScreen extends StatefulWidget {
   const SplashScreen({super.key});
+
+  @override
+  State<SplashScreen> createState() =>
+      _SplashScreenState();
+}
+
+class _SplashScreenState
+    extends State<SplashScreen> {
+
+  @override
+  void initState() {
+    super.initState();
+
+    Timer(
+      const Duration(seconds: 3),
+      () {
+        Navigator.pushReplacementNamed(
+          context,
+          '/',
+        );
+      },
+    );
+  }
 
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-      backgroundColor: const Color(0xFF001B44),
+      backgroundColor:
+          const Color(0xFF001B44),
+
       body: Center(
         child: Column(
-          mainAxisAlignment: MainAxisAlignment.center,
+          mainAxisAlignment:
+              MainAxisAlignment.center,
           children: [
 
             Image.asset(
@@ -24,7 +51,8 @@ class SplashScreen extends StatelessWidget {
               style: TextStyle(
                 color: Colors.white,
                 fontSize: 42,
-                fontWeight: FontWeight.bold,
+                fontWeight:
+                    FontWeight.bold,
               ),
             ),
 
@@ -32,7 +60,8 @@ class SplashScreen extends StatelessWidget {
 
             const Text(
               'Monitoramento inteligente\n e alertas em tempo real.',
-              textAlign: TextAlign.center,
+              textAlign:
+                  TextAlign.center,
               style: TextStyle(
                 color: Colors.white70,
                 fontSize: 18,
